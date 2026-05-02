@@ -73,10 +73,10 @@ class CLIArgumentHandler {
       JSON
     }
 
-    protected class OutputFormatFactory {
+    class OutputFormatFactory {
       private static final HashMap<String, OutputFormat> formatAssociationTable = new HashMap<>();
 
-      protected static OutputFormat newOutputFormat(String format) {
+      static OutputFormat newOutputFormat(String format) {
         if (formatAssociationTable.isEmpty()) {
           formatAssociationTable.put("csv", OutputFormat.CSV);
           formatAssociationTable.put("json", OutputFormat.JSON);

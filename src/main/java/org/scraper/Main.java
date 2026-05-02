@@ -18,10 +18,9 @@ public class Main {
         config = cliHandler.handle(args);
       }
 
-      String format = args[args.length - 1].toLowerCase();
       String[] urls = config.getUrls();
 
-      try (DataWriter dataWriter = new DataWriter(format);
+      try (DataWriter dataWriter = new DataWriter(config.getFormat());
           ScheduledExecutorService pollers = new ScheduledThreadPoolExecutor(urls.length)) {
         Semaphore semaphore = new Semaphore(config.getThreshold());
         for (String api : urls) {

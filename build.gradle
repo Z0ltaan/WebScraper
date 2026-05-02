@@ -1,6 +1,7 @@
 plugins {
 	id 'java'
   id 'jacoco'
+  id 'application'
 }
 
 group = 'org.scraper'
@@ -26,6 +27,11 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+application
+{
+  mainClass.set("org.scraper.Main")
 }
 
 test {

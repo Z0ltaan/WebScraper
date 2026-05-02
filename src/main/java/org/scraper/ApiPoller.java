@@ -9,7 +9,7 @@ import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.util.EntityUtils;
 
 public class ApiPoller implements Runnable {
-  private final ApiServiceModel service_;
+  private final ApiServiceModel service;
   private final DataWriter dataWriter;
   private final Semaphore semaphore;
 
@@ -17,7 +17,7 @@ public class ApiPoller implements Runnable {
     if (service == null || dataWriter == null || sem == null) {
       throw new NullPointerException("null api service or null data writer or semaphore null");
     }
-    this.service_ = service;
+    this.service = service;
     this.dataWriter = dataWriter;
     this.semaphore = sem;
   }
@@ -30,7 +30,7 @@ public class ApiPoller implements Runnable {
       if (info.getResponseCode() != 200) {
         throw new IOException(
             "Error polling "
-                + service_.getUrl()
+                + service.getUrl()
                 + ": HTTP "
                 + info.getResponseCode());
       }
@@ -47,7 +47,7 @@ public class ApiPoller implements Runnable {
     int responseCode = 0;
 
     try (CloseableHttpClient client = HttpClientBuilder.create().build();
-        CloseableHttpResponse response = client.execute(new HttpGet(service_.getUrl()))) {
+        CloseableHttpResponse response = client.execute(new HttpGet(service.getUrl()))) {
       responseCode = response.getStatusLine().getStatusCode();
       responseData = EntityUtils.toString(response.getEntity());
     }
@@ -56,6 +56,6 @@ public class ApiPoller implements Runnable {
   }
 
   private void writeData(ResponseInfoModel info) {
-    dataWriter.writeData(service_.getUrl(), info.getResponseEntity());
+    dataWriter.writeData(service.getUrl(), info.getResponseEntity());
   }
 }
