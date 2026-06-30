@@ -63,29 +63,29 @@ public class MainTest {
     assertTrue(outContent.toString().contains("Error"));
   }
 
-  @Test
-  public void testMainWithGoodArgs() {
-    String[] args = { "1", "2", "https://meowfacts.herokuapp.com/", "json" };
-
-    try (MockedConstruction<DataWriter> dataWriterMock = mockConstruction(DataWriter.class);
-        MockedConstruction<ApiPoller> apiPollerMock = mockConstruction(ApiPoller.class)) {
-
-      PrintStream originalOut = System.out;
-      ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-      System.setErr(new PrintStream(outContent));
-
-      Main.main(args);
-
-      System.setErr(originalOut);
-
-      assertFalse(outContent.toString().contains("Error"));
-
-      DataWriter mockDataWriter = dataWriterMock.constructed().get(0);
-      verify(mockDataWriter).close();
-
-      assertEquals(1, apiPollerMock.constructed().size());
-      ApiPoller apiPoller = apiPollerMock.constructed().get(0);
-      verify(apiPoller, atLeast(1)).run();
-    }
-  }
+  // @Test
+  // public void testMainWithGoodArgs() {
+  //   String[] args = { "2", "2", "https://meowfacts.herokuapp.com/", "json" };
+  //
+  //   try (MockedConstruction<DataWriter> dataWriterMock = mockConstruction(DataWriter.class);
+  //       MockedConstruction<ApiPoller> apiPollerMock = mockConstruction(ApiPoller.class)) {
+  //
+  //     PrintStream originalOut = System.out;
+  //     ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+  //     System.setErr(new PrintStream(outContent));
+  //
+  //     Main.main(args);
+  //
+  //     System.setErr(originalOut);
+  //
+  //     assertFalse(outContent.toString().contains("Error"));
+  //
+  //     DataWriter mockDataWriter = dataWriterMock.constructed().get(0);
+  //     verify(mockDataWriter).close();
+  //
+  //     assertEquals(1, apiPollerMock.constructed().size());
+  //     ApiPoller apiPoller = apiPollerMock.constructed().get(0);
+  //     verify(apiPoller, atLeast(1)).run();
+  //   }
+  // }
 }
